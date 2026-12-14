@@ -72,7 +72,7 @@ docker-ssh-bridge-ensure-vscode-servers.sh
 
 generate_ssh_env() {
     local ssh_env="${HOME}/.ssh/environment"
-    local sshd_env_conf="/etc/ssh/sshd_config.d/99-${USER}-environment.conf"
+    local sshd_env_conf="/etc/ssh/sshd_config.d/99-${VEGITO_PROJECT_USER}-environment.conf"
 
     sudo install -d -m 700 \
     -o dockersshbridge \
@@ -119,7 +119,7 @@ generate_ssh_env() {
         echo "VAULT_ADDR=${VAULT_ADDR:-}"
     } > "${ssh_env}"
 
-    chown ${USER}:${USER} "${ssh_env}"
+    chown ${NON_ROOT_USER}:${NON_ROOT_USER} "${ssh_env}"
     chmod 600 "${ssh_env}"
 
     {

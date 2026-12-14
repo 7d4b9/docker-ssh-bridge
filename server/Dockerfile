@@ -77,7 +77,6 @@ ENV PATH=${PATH}:${NON_ROOT_HOME}/go/bin
 WORKDIR /workspaces 
 RUN chmod 707 .
 
-USER ${NON_ROOT_USER}
 
 # Configuration des permissions correctes pour le dossier .ssh
 RUN mkdir ${NON_ROOT_HOME}/.ssh && \

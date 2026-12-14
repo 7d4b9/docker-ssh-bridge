@@ -1,5 +1,5 @@
-ARG go=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-golang-v0.0.41
-ARG debian=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-project-golang-docker-v0.0.41
+ARG go=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-golang-v0.0.54
+ARG debian=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-project-golang-docker-v0.0.54
 FROM ${go} AS go-build
 ARG debian_version=trixie
 ARG TARGETPLATFORM
@@ -57,8 +57,8 @@ ARG uid=1000
 ARG gid=1000
 
 # 👤 Rename non root user
-RUN usermod -l ${non_root_user} ${USER} \
-    && groupmod -n ${non_root_user} ${USER} \
+RUN usermod -l ${non_root_user} ${NON_ROOT_USER} \
+    && groupmod -n ${non_root_user} ${NON_ROOT_USER} \
     && \
     echo "${non_root_user}:${non_root_user}" | chpasswd && \
     adduser ${non_root_user} sudo && \
@@ -67,21 +67,21 @@ RUN usermod -l ${non_root_user} ${USER} \
 
 USER ${non_root_user}    
 
-ENV USER=${non_root_user}
+ENV NON_ROOT_USER=${non_root_user}
 
-WORKDIR ${HOME}
+WORKDIR ${NON_ROOT_HOME}
 
-ENV PATH=${PATH}:${HOME}/go/bin
+ENV PATH=${PATH}:${NON_ROOT_HOME}/go/bin
 
 # Configuration des permissions correctes pour le dossier .ssh
 WORKDIR /workspaces 
 RUN chmod 707 .
 
-USER ${USER}
+USER ${NON_ROOT_USER}
 
 # Configuration des permissions correctes pour le dossier .ssh
-RUN mkdir ${HOME}/.ssh && \
-    chmod 700 ${HOME}/.ssh
+RUN mkdir ${NON_ROOT_HOME}/.ssh && \
+    chmod 700 ${NON_ROOT_HOME}/.ssh
 
 COPY container/ensure-vscode-servers.sh /usr/local/bin/docker-ssh-bridge-ensure-vscode-servers.sh
 COPY container/entrypoint.sh            /usr/local/bin/docker-ssh-bridge-entrypoint.sh

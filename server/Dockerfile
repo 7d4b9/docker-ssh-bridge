@@ -1,5 +1,6 @@
-ARG go=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-golang-v0.0.58
-ARG debian=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-project-golang-docker-v0.0.58
+ARG go=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-golang-v0.0.60
+ARG debian=registry-public.vegito.app/vegito-app/vegito-docker:trixie-debian-project-golang-docker-v0.0.60
+
 FROM ${go} AS go-build
 ARG debian_version=trixie
 ARG TARGETPLATFORM
